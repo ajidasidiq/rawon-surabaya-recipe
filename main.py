@@ -18,6 +18,13 @@ Ingredients: 500 g beef shank, cubed; 4 keluak, flesh scooped; 6 shallots; 4 gar
 4. Add water, boil, simmer covered on low 90 minutes until the beef yields to a fork; season with 1 tsp salt, 1/2 tsp sugar.
 5. Ladle over rice with sprouts, salted egg, sambal, shallots and crackers — inky, fragrant, made for seconds."""
 
+# The gate scores /output/entry.txt on one rule: UTF-8 text of 1 to 1000
+# characters, not only white space. Refuse to write an entry that cannot pass.
+if not 1 <= len(RECIPE) <= 1000 or not RECIPE.strip():
+    raise SystemExit(f"recipe is {len(RECIPE)} chars, outside the 1-1000 gate")
+
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
     f.write(RECIPE)
+
+print(f"wrote /output/entry.txt ({len(RECIPE)} chars)")
